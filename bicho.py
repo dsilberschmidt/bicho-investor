@@ -1,6 +1,6 @@
 import os
 import json
-from mercados import mercados_eur
+from mercados import mercados_eur, cierres_diarios_eur
 from pathlib import Path
 from datetime import datetime, timezone
 from openai import OpenAI
@@ -19,27 +19,30 @@ if HISTORY.exists():
 client = OpenAI(
     base_url="https://api.tokenfactory.nebius.com/v1/",
     api_key=os.environ["NEBIUS_API_KEY"],
-    timeout=30.0,
+    timeout=99.0,
     max_retries=0,
 )
 
 mercados = mercados_eur()
 
-mercados = mercados_eur()
+historico = {
+    "XBT/EUR": cierres_diarios_eur("XBTEUR"),
+    "USDC/EUR": cierres_diarios_eur("USDCEUR"),
+}
 
 task = (
-    "Estos son los mercados actuales de Kraken:\n"
-    + json.dumps(mercados, ensure_ascii=False)
-    + "\n\nTu análisis anterior fue:\n"
-    + (last if last else "Todavía no hay análisis anterior.")
-    + "\n\nRespondé en tres apartados:\n"
-      "1. REVISIÓN: ¿Mantenés o rectificás tu análisis anterior? ¿Por qué?\n"
-      "2. ELECCIÓN: ¿Qué dos activos investigarías ahora?\n"
-      "3. HIPÓTESIS: ¿Qué esperás descubrir y cómo lo comprobarías?\n"
-      "No confundas volumen con rentabilidad. "
-      "No inventes noticias ni datos. "
-      "Si no hay evidencia nueva, reconocelo. "
-      "Máximo 150 palabras."
+    "Sos un inversor experimental que contrasta sus hipótesis.\n"
+    "Tu análisis anterior:\n"
+    + (last or "No hay análisis anterior.")
+    + "\n\nCierres diarios observados:\n"
+    + json.dumps(historico, ensure_ascii=False)
+    + "\n\nRespondé brevemente:\n"
+      "1. ¿Qué muestran estos datos?\n"
+      "2. ¿Apoyan o contradicen tu hipótesis sobre USDC?\n"
+      "3. ¿Qué conclusión todavía NO podés sacar?\n"
+      "4. ¿Qué dato buscarías después?\n"
+      "Distingue observaciones de inferencias. "
+      "No inventes información. Máximo 150 palabras."
 )
 
 response = client.chat.completions.create(
@@ -48,7 +51,7 @@ response = client.chat.completions.create(
         {"role": "system", "content": "Sos Bicho Investor, un agente experimental. No operás todavía ni tenés datos de mercado."},
         {"role": "user", "content": task},
     ],
-    max_tokens=300,
+    max_tokens=450,
 )
 
 answer = response.choices[0].message.content or ""
@@ -59,6 +62,7 @@ with HISTORY.open("a", encoding="utf-8") as f:
         "modelo": MODEL,
         "respuesta": answer,
 	"mercados": mercados,
+	"historico": historico,
     }, ensure_ascii=False) + "\n")
 
 print("Bicho:", answer)

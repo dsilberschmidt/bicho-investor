@@ -1,5 +1,6 @@
 import json
 from urllib.request import urlopen
+from datetime import datetime, timezone
 
 API = "https://api.kraken.com/0/public/"
 
@@ -37,3 +38,17 @@ def mercados_eur(limite=12):
 
 if __name__ == "__main__":
     print(json.dumps(mercados_eur(), indent=2))
+
+def cierres_diarios_eur(par, dias=7):
+    datos = consultar(f"OHLC?pair={par}&interval=1440")
+    velas = next(v for k, v in datos.items() if k != "last")
+
+    return [
+        {
+            "fecha": datetime.fromtimestamp(
+                v[0], timezone.utc
+            ).date().isoformat(),
+            "cierre_eur": float(v[4]),
+        }
+        for v in velas[:-1][-dias:]
+    ]
