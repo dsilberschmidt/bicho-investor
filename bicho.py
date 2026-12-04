@@ -1,5 +1,6 @@
 import os
 import json
+from mercados import mercados_eur
 from pathlib import Path
 from datetime import datetime, timezone
 from openai import OpenAI
@@ -22,10 +23,23 @@ client = OpenAI(
     max_retries=0,
 )
 
+mercados = mercados_eur()
+
+mercados = mercados_eur()
+
 task = (
-    "Elegí un principio para guiar tu aprendizaje. Una frase."
-    if last is None
-    else f"Tu último recuerdo fue: {last}. ¿Qué recordás y qué harías después? Una frase."
+    "Estos son los mercados actuales de Kraken:\n"
+    + json.dumps(mercados, ensure_ascii=False)
+    + "\n\nTu análisis anterior fue:\n"
+    + (last if last else "Todavía no hay análisis anterior.")
+    + "\n\nRespondé en tres apartados:\n"
+      "1. REVISIÓN: ¿Mantenés o rectificás tu análisis anterior? ¿Por qué?\n"
+      "2. ELECCIÓN: ¿Qué dos activos investigarías ahora?\n"
+      "3. HIPÓTESIS: ¿Qué esperás descubrir y cómo lo comprobarías?\n"
+      "No confundas volumen con rentabilidad. "
+      "No inventes noticias ni datos. "
+      "Si no hay evidencia nueva, reconocelo. "
+      "Máximo 150 palabras."
 )
 
 response = client.chat.completions.create(
@@ -34,7 +48,7 @@ response = client.chat.completions.create(
         {"role": "system", "content": "Sos Bicho Investor, un agente experimental. No operás todavía ni tenés datos de mercado."},
         {"role": "user", "content": task},
     ],
-    max_tokens=120,
+    max_tokens=300,
 )
 
 answer = response.choices[0].message.content or ""
@@ -44,6 +58,7 @@ with HISTORY.open("a", encoding="utf-8") as f:
         "fecha": datetime.now(timezone.utc).isoformat(),
         "modelo": MODEL,
         "respuesta": answer,
+	"mercados": mercados,
     }, ensure_ascii=False) + "\n")
 
 print("Bicho:", answer)
