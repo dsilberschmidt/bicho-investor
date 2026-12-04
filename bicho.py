@@ -1,3 +1,5 @@
+import subprocess
+import sys
 import os
 import json
 from mercados import mercados_eur, cierres_diarios_eur
@@ -31,24 +33,25 @@ historico = {
 }
 
 task = (
-    "Sos un inversor experimental que contrasta sus hipótesis.\n"
+    "Sos un inversor experimental autodidacta.\n"
     "Tu análisis anterior:\n"
     + (last or "No hay análisis anterior.")
-    + "\n\nCierres diarios observados:\n"
+    + "\n\nMercados actuales:\n"
+    + json.dumps(mercados, ensure_ascii=False)
+    + "\n\nDatos históricos:\n"
     + json.dumps(historico, ensure_ascii=False)
-    + "\n\nRespondé brevemente:\n"
-      "1. ¿Qué muestran estos datos?\n"
-      "2. ¿Apoyan o contradicen tu hipótesis sobre USDC?\n"
-      "3. ¿Qué conclusión todavía NO podés sacar?\n"
-      "4. ¿Qué dato buscarías después?\n"
-      "Distingue observaciones de inferencias. "
-      "No inventes información. Máximo 150 palabras."
+    + "\n\nRevisá tus hipótesis e identificá qué conocimiento "
+      "te falta para decidir mejor. Elegí libremente el tema.\n"
+      "Respondé con este formato:\n"
+      "ANALISIS: tu evaluación breve.\n"
+      "APRENDER: una pregunta concreta que investigarías.\n"
+      "No inventes información. Máximo 130 palabras."
 )
 
 response = client.chat.completions.create(
     model=MODEL,
     messages=[
-        {"role": "system", "content": "Sos Bicho Investor, un agente experimental. No operás todavía ni tenés datos de mercado."},
+        {"role": "system", "content": "Sos Bicho Investor, agente autodidacta. Todavía no operás. Analizás datos reales, cuestionás tus hipótesis y planificás tu aprendizaje."},
         {"role": "user", "content": task},
     ],
     max_tokens=450,
@@ -67,3 +70,5 @@ with HISTORY.open("a", encoding="utf-8") as f:
 
 print("Bicho:", answer)
 print("Experiencias guardadas:", len(HISTORY.read_text().splitlines()))
+
+subprocess.run([sys.executable, "educacion.py"], check=True)
