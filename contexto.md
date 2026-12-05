@@ -99,13 +99,34 @@ Primera etapa educativa funcional; siguiente etapa: información del mundo.
 - Twitter/X y ampliación de fuentes quedan pendientes.
 - No se realizan operaciones financieras.
 
+## Estado actual: cartera y Uniswap
+
+- Nacimiento: 5 de diciembre de 2026.
+- Capital inicial real: 6,733425159 EUR.
+- Wallet independiente en Base con firmante aislado.
+- Keystore cifrado y respaldado.
+- Docker rootless operativo.
+- Patrimonio real consultado directamente en Base.
+- Referencias pasivas BTC, ETH y 50/50 operativas.
+- Cerebro informado de su patrimonio y rendimiento.
+- Decisiones de inversion: mantener, comprar o vender.
+- Exploracion de oportunidades en cualquier mercado.
+- Solicitud de acceso a mercados no disponibles.
+- Catalogo inicial de 197 activos en Base, no restrictivo.
+- Cotizador general Uniswap V2, V3 y V4.
+- Solicitudes de cotizacion conectadas al cerebro.
+- Simulacion ETH a USDC exitosa en Base.
+- Sin compraventas reales realizadas.
+- Financiacion documentada; valoracion fiscal pendiente.
+- Datos privados y credenciales fuera de GitHub.
+
 ## Próximo paso concreto
 
-Gestión de cartera: diseño antes de programación.
-Evaluar alternativas de medio y largo plazo, riesgos,
-fiscalidad, comisiones y seguridad.
-Incorporar búsquedas dinámicas relacionadas con la cartera.
-Considerar mantener la cartera como decisión válida.
+- Firma aislada y ejecucion supervisada de compraventas.
+- Registro fiscal automatico.
+- Valoracion de activos ERC-20.
+- Cartera virtual de 10000 EUR.
+- Automatizacion y presentacion del hackaton.
 
 ## Método de trabajo obligatorio
 
