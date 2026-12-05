@@ -6,11 +6,12 @@ from urllib.request import Request, urlopen
 EDUCACION = Path("data/educacion.jsonl")
 
 
-def buscar(pregunta):
+def buscar(pregunta, **opciones):
     datos = json.dumps({
         "query": pregunta,
         "search_depth": "basic",
         "max_results": 3,
+        **opciones,
     }).encode()
 
     solicitud = Request(

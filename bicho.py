@@ -26,7 +26,20 @@ if revisiones.exists():
             registro = json.loads(linea)
             conocimientos.append(registro["resultado"])
 
+def memoria_reciente(nombre, limite):
+    p = Path("data") / nombre
+    if not p.exists():
+        return []
+    return [json.loads(x) for x in p.read_text().splitlines()
+            if x.strip()][-limite:]
+
+informes = memoria_reciente("informes.jsonl", 1)
+verificaciones = memoria_reciente("verificaciones.jsonl", 7)
+
 if "--check" in sys.argv:
+    print("Informes disponibles:", len(informes))
+    print("Verificaciones disponibles:", len(verificaciones))
+
     print("Revisiones disponibles:", len(conocimientos))
     raise SystemExit(0)
 
@@ -50,6 +63,10 @@ task = (
     + (last or "No hay análisis anterior.")
     + "\n\nEstudios anteriores (incluyen hipótesis y limitaciones):\n"
     + json.dumps(conocimientos, ensure_ascii=False)
+    + "\n\nInformacion del mundo:\n"
+    + json.dumps(informes, ensure_ascii=False)
+    + "\n\nVerificaciones y sus limitaciones:\n"
+    + json.dumps(verificaciones, ensure_ascii=False)
     + "\n\nMercados actuales:\n"
     + json.dumps(mercados, ensure_ascii=False)
     + "\n\nDatos históricos:\n"

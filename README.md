@@ -56,3 +56,17 @@ Comparación de modelos: [evaluación](docs/comparacion-modelos.md).
 
 Versiones pequeñas, pruebas verificables y memoria persistente.
 Las ideas exploradas no modifican el roadmap hasta que se acuerdan.
+
+## Información del mundo
+
+- Recogida diaria mediante Tavily y RSS.
+- Memoria informativa con continuidad entre jornadas.
+- Selección y contraste de afirmaciones relevantes.
+- Verificaciones incorporadas al razonamiento del agente.
+- Ejecución integrada mediante ciclo_diario.py.
+
+Pendiente de perfeccionamiento:
+- Twitter/X y ampliación de fuentes internacionales.
+- Mayor cobertura tecnológica, regulatoria, fiscal y de seguridad.
+- Seguimiento específico de los activos en cartera.
+- Evaluación de la continuidad informativa entre jornadas.

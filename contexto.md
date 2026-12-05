@@ -13,8 +13,8 @@ Mantener la cartera es una decisión válida.
 ## Roadmap acordado
 
 1. Migración a Kimi: completada.
-2. Aprendizaje autónomo: en desarrollo avanzado.
-3. Información del mundo: noticias, web, fuentes primarias y mercados.
+2. Aprendizaje autónomo: primera etapa funcional.
+3. Información del mundo: primera etapa funcional.
 4. Gestión de cartera: oportunidades, riesgos, costes e impuestos.
 5. Operaciones reales: capital inicial de 10 EUR, seguridad y supervisión.
 6. Autonomía continua: ejecución periódica y evaluación de resultados.
@@ -27,7 +27,7 @@ No constituyen cambios del roadmap.
 - Repositorio: dsilberschmidt/bicho-investor.
 - Directorio: ~/Proyectos/bicho-investor.
 - Python: .venv/bin/python.
-- Base confirmada: main y origin/main en 4b3c22a.
+- Base de este desarrollo: 738b1ec.
 - Modelo: moonshotai/Kimi-K3.1-Pro, reasoning_effort=low.
 - Configuración centralizada en cerebro.py.
 - Nebius para inferencia, Tavily para web, Kraken para mercados.
@@ -44,7 +44,7 @@ No constituyen cambios del roadmap.
 - extraer_fuentes.py: extracción de dos documentos primarios.
 - bicho.py: incorporación de revisiones educativas al contexto.
 
-Estos cambios están locales y pendientes de commit.
+Estos cambios fueron incorporados en 738b1ec.
 
 ## Criterios educativos
 
@@ -84,17 +84,28 @@ La mejora causal atribuible al estudio todavía no está demostrada.
 Primera etapa educativa funcional; siguiente etapa: información del mundo.
 
 
+## Estado actual: información del mundo
+
+- 17 noticias Tavily y 18 RSS recuperadas.
+- Cuatro canales RSS operativos; ESMA pendiente.
+- Primer informe diario guardado.
+- Tres afirmaciones contrastadas: confirmada, parcial y no demostrada.
+- Memoria informativa y verificaciones incorporadas a bicho.py.
+- Ciclo diario integrado; --check superado.
+- Componentes probados individualmente.
+- Pendiente probar el ciclo completo en una nueva jornada.
+- Evaluaciones de Kimi no verificadas independientemente.
+- Persiste una atención excesiva a Bitcoin y stablecoins.
+- Twitter/X y ampliación de fuentes quedan pendientes.
+- No se realizan operaciones financieras.
+
 ## Próximo paso concreto
 
-1. Ejecutar bicho.py y comprobar cómo utiliza lo estudiado.
-2. Evaluar si corresponde una prueba breve de aplicación del conocimiento.
-3. Revisar los cambios y actualizar esta documentación.
-4. Commit y push realizados por el usuario.
-5. Continuar con información del mundo.
-
-No se ha demostrado todavía una mejora efectiva en decisiones.
-La selección documental fue heurística y la revisión conserva incertidumbres.
-La carga de todas las revisiones deberá limitarse cuando crezca la memoria.
+Gestión de cartera: diseño antes de programación.
+Evaluar alternativas de medio y largo plazo, riesgos,
+fiscalidad, comisiones y seguridad.
+Incorporar búsquedas dinámicas relacionadas con la cartera.
+Considerar mantener la cartera como decisión válida.
 
 ## Método de trabajo obligatorio
 
