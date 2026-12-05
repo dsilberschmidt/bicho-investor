@@ -52,3 +52,17 @@ def cierres_diarios_eur(par, dias=7):
         }
         for v in velas[:-1][-dias:]
     ]
+
+def volumen_diario_eur(par, fecha):
+    datos = consultar(f"OHLC?pair={par}&interval=1440")
+    velas = next(v for k, v in datos.items() if k != "last")
+
+    for v in velas[:-1]:
+        dia = datetime.fromtimestamp(
+            v[0], timezone.utc
+        ).date().isoformat()
+
+        if dia == fecha:
+            return round(float(v[5]) * float(v[6]), 2)
+
+    return None
