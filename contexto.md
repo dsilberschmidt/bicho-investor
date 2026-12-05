@@ -120,13 +120,36 @@ Primera etapa educativa funcional; siguiente etapa: información del mundo.
 - Financiacion documentada; valoracion fiscal pendiente.
 - Datos privados y credenciales fuera de GitHub.
 
-## Próximo paso concreto
+## Estado actual: firma y ejecucion
 
-- Firma aislada y ejecucion supervisada de compraventas.
-- Registro fiscal automatico.
-- Valoracion de activos ERC-20.
-- Cartera virtual de 10000 EUR.
-- Automatizacion y presentacion del hackaton.
+- Construccion independiente de transacciones Uniswap V3.
+- Simulacion exitosa contra el contrato real en Base.
+- Preparacion de ordenes con cotizacion, nonce, gas y vencimiento.
+- Firmante aislado en Docker sin conexion a Internet.
+- Firma verificada con clave descartable y con wallet real.
+- Verificacion de correspondencia entre orden y transaccion firmada.
+- Rechazo de instrucciones alteradas.
+- Compras limitadas provisionalmente a pools V3 directos.
+- Transmision todavia deshabilitada.
+- Ventas ERC-20 pendientes.
+- Ninguna compraventa real ejecutada.
+
+## Roadmap domingo 6 de diciembre
+
+Entrega del hackaton: 18:00 hora de Barcelona.
+
+1. Completar transmision, confirmacion y registro de operaciones.
+2. Implementar ventas ERC-20 y valoracion multiactivo.
+3. Conectar decisiones del cerebro con ejecucion supervisada.
+4. Implementar cartera virtual de 10000 EUR.
+5. Automatizar los ciclos.
+6. Pagina publica de resultados.
+7. Video y entrega.
+
+Priorizar funcionalidad sobre estetica.
+Despliegue en la nube opcional.
+No forzar operaciones contrarias a las decisiones del bicho.
+No sacrificar seguridad por cumplir el plazo.
 
 ## Método de trabajo obligatorio
 
