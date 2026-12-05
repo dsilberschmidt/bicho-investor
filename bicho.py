@@ -6,8 +6,8 @@ from mercados import mercados_eur, cierres_diarios_eur
 from pathlib import Path
 from datetime import datetime, timezone
 from openai import OpenAI
+from cerebro import MODEL, parametros_modelo
 
-MODEL = "Qwen/Qwen3-30B-A3B-Instruct-2507"
 HISTORY = Path("data/experiencias.jsonl")
 
 HISTORY.parent.mkdir(exist_ok=True)
@@ -50,11 +50,12 @@ task = (
 
 response = client.chat.completions.create(
     model=MODEL,
+    **parametros_modelo(),
     messages=[
         {"role": "system", "content": "Sos Bicho Investor, agente autodidacta. Todavía no operás. Analizás datos reales, cuestionás tus hipótesis y planificás tu aprendizaje."},
         {"role": "user", "content": task},
     ],
-    max_tokens=450,
+    max_tokens=1400,
 )
 
 answer = response.choices[0].message.content or ""

@@ -20,6 +20,17 @@ Todavía no realiza operaciones financieras.
 
 Comparación de modelos: [evaluación](docs/comparacion-modelos.md).
 
+## Cerebro
+
+- Modelo actual: `moonshotai/Kimi-K3.1-Pro`.
+- Configuración: `reasoning_effort=low`.
+- Seleccionado tras comparar Qwen, DeepSeek, Kimi y GLM-5.4.
+- Modelo configurable mediante la variable `BICHO_MODEL`.
+- Configuración centralizada en `cerebro.py`.
+- Primera experiencia con Kimi: 2026-12-05, verificada.
+- Memoria histórica conservada; `data/` está excluido de Git.
+- El cambio de modelo no autoriza operaciones reales.
+
 ## Future
 
 - Aprendizaje autónomo: estudiar, revisar errores y medir progresos.

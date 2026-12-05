@@ -3,6 +3,7 @@ import re
 import os
 from pathlib import Path
 from openai import OpenAI
+from cerebro import MODEL, parametros_modelo
 from datetime import date
 from mercados import volumen_diario_eur
 
@@ -56,7 +57,8 @@ client = OpenAI(
 )
 
 respuesta = client.chat.completions.create(
-    model="Qwen/Qwen3-30B-A3B-Instruct-2507",
+    model=MODEL,
+    **parametros_modelo(),
     messages=[
         {
             "role": "system",
@@ -73,7 +75,7 @@ respuesta = client.chat.completions.create(
     ],
     tools=herramientas,
     tool_choice="auto",
-    max_tokens=600,
+    max_tokens=1800,
 )
 
 mensaje = respuesta.choices[0].message
@@ -130,7 +132,8 @@ if len(evidencias) != esperadas:
     raise RuntimeError("Faltan resultados de herramientas")
 
 informe = client.chat.completions.create(
-    model="Qwen/Qwen3-30B-A3B-Instruct-2507",
+    model=MODEL,
+    **parametros_modelo(),
     messages=[
         {
             "role": "system",
@@ -151,7 +154,7 @@ informe = client.chat.completions.create(
             ),
         },
     ],
-    max_tokens=400,
+    max_tokens=1800,
 )
 
 print("\nCONCLUSIÓN DEL BICHO:")
@@ -166,7 +169,7 @@ if not conclusion.strip():
 registro = {
     "fecha": datetime.now(timezone.utc).isoformat(),
     "pregunta": pregunta,
-    "modelo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "modelo": MODEL,
     "evidencias": evidencias,
     "conclusion": conclusion,
 }
