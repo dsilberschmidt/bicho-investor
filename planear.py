@@ -4,8 +4,9 @@ import os
 from pathlib import Path
 from openai import OpenAI
 from cerebro import MODEL, parametros_modelo
-from datetime import date
+from datetime import date, datetime, timezone
 from mercados import volumen_diario_eur
+from investigar import buscar
 
 
 registros = [
@@ -13,7 +14,44 @@ registros = [
     for linea in Path("data/educacion.jsonl").read_text().splitlines()
 ]
 
-pendiente = next(r for r in registros if r["estado"] == "pendiente")
+archivo = Path("data/priorizaciones.jsonl")
+if not archivo.exists():
+    print("Primero hay que evaluar las preguntas con priorizar.py")
+    raise SystemExit(0)
+
+decisiones = {}
+for linea in archivo.read_text().splitlines():
+    if linea.strip():
+        d = json.loads(linea)
+        decisiones[d["pregunta"]] = d
+
+historial = Path("data/investigaciones.jsonl")
+investigaciones = [
+    json.loads(linea)
+    for linea in historial.read_text().splitlines()
+    if linea.strip()
+] if historial.exists() else []
+
+investigadas = {
+    r["pregunta"] for r in investigaciones
+    if r.get("estado") == "completa"
+}
+
+elegibles = [
+    r for r in registros
+    if r["estado"] == "pendiente"
+    and decisiones.get(r["pregunta"], {}).get("decision") == "estudiar"
+    and r["pregunta"] not in investigadas
+]
+
+if not elegibles:
+    print("Ninguna pregunta aprobada para estudiar. No se investiga.")
+    raise SystemExit(0)
+
+pendiente = max(
+    elegibles,
+    key=lambda r: decisiones[r["pregunta"]]["prioridad"]
+)
 pregunta = pendiente["pregunta"]
 fecha_registro = pendiente["fecha"][:10]
 
@@ -83,6 +121,20 @@ mensaje = respuesta.choices[0].message
 print("PREGUNTA:", pregunta)
 
 evidencias = []
+ejecucion = datetime.now(timezone.utc).isoformat()
+
+def registrar_evidencia(item):
+    registro = {
+        "ejecucion": ejecucion,
+        "pregunta": pregunta,
+        "modelo": MODEL,
+        "evidencia": item,
+    }
+    with Path("data/consultas_investigacion.jsonl").open(
+        "a", encoding="utf-8"
+    ) as archivo:
+        archivo.write(json.dumps(registro, ensure_ascii=False) + "\n")
+    evidencias.append(item)
 
 for llamada in mensaje.tool_calls or []:
     nombre = llamada.function.name
@@ -91,9 +143,37 @@ for llamada in mensaje.tool_calls or []:
     print("\nHERRAMIENTA:", nombre)
     print("PARÁMETROS:", args)
 
-    if nombre != "volumen_diario_eur":
-        print("Herramienta todavía no habilitada")
+    if nombre == "buscar_web":
+        consulta = args.get("consulta")
+        if not isinstance(consulta, str) or not 0 < len(consulta.strip()) <= 400:
+            raise ValueError("Consulta web inválida")
+
+        resultados = buscar(consulta)
+        fuentes = [
+            {
+                "titulo": r.get("title", ""),
+                "url": r["url"],
+                "extracto": r.get("content", "")[:1000],
+                "fecha_publicacion": r.get("published_date")
+            }
+            for r in resultados
+            if isinstance(r, dict) and r.get("url")
+        ]
+
+        if not fuentes:
+            raise RuntimeError("Búsqueda web sin fuentes")
+
+        registrar_evidencia({
+            "herramienta": "buscar_web",
+            "consulta": consulta,
+            "fecha_consulta": date.today().isoformat(),
+            "fuentes": fuentes
+        })
+        print("FUENTES WEB:", len(fuentes))
         continue
+
+    if nombre != "volumen_diario_eur":
+        raise RuntimeError(f"Herramienta desconocida: {nombre}")
 
     par = args.get("par", "")
     fecha = args.get("fecha", "")
@@ -110,12 +190,20 @@ for llamada in mensaje.tool_calls or []:
     print("RESULTADO:", resultado, "EUR")
 
     if resultado is not None:
-        evidencias.append({
+        registrar_evidencia({
              "par": par,
              "fecha": fecha,
              "volumen_eur_aprox": resultado,
              "fuente": "Kraken OHLC diario",
          })
+    else:
+        registrar_evidencia({
+            "herramienta": "volumen_diario_eur",
+            "par": par,
+            "fecha": fecha,
+            "estado": "sin_datos",
+            "advertencia": "Kraken no devolvio datos; no significa volumen cero"
+        })
 
 if not mensaje.tool_calls:
     print("RESPUESTA:", mensaje.content)
@@ -123,11 +211,8 @@ if not mensaje.tool_calls:
 if not evidencias:
     raise SystemExit("No se obtuvo evidencia")
 
-esperadas = sum(
-    c.function.name == "volumen_diario_eur"
-    for c in mensaje.tool_calls or []
-)
-print(f"EVIDENCIAS: {len(evidencias)}/{esperadas}")
+esperadas = len(mensaje.tool_calls or [])
+print(f"CONSULTAS REGISTRADAS: {len(evidencias)}/{esperadas}")
 if len(evidencias) != esperadas:
     raise RuntimeError("Faltan resultados de herramientas")
 
@@ -170,6 +255,7 @@ registro = {
     "fecha": datetime.now(timezone.utc).isoformat(),
     "pregunta": pregunta,
     "modelo": MODEL,
+    "estado": "parcial",
     "evidencias": evidencias,
     "conclusion": conclusion,
 }

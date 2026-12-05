@@ -39,7 +39,18 @@ Comparación de modelos: [evaluación](docs/comparacion-modelos.md).
   considerando riesgos, costes e impuestos.
 - Operaciones: capital inicial pequeño, controles de seguridad y supervisión.
 - Autonomía: funcionamiento periódico y evaluación de resultados.
-- Posible evolución: varios bichos independientes con memorias propias.
+- Posible evolución: varios bichos independientes, con cerebros y memorias
+  propios, capaces de intercambiar información voluntariamente.
+- Docente y examinador: agentes con modelos diferentes que detecten lagunas,
+  cuestionen hipótesis y evalúen conocimientos mediante evidencia independiente.
+- Evaluación longitudinal: nuevos exámenes comparables para medir mejoras reales.
+- Evolución del cerebro: explorar fine-tuning, LoRA y aprendizaje por refuerzo
+  a partir de experiencias y correcciones seleccionadas. Cada bicho podría
+  desarrollar adaptaciones propias de sus pesos.
+- Herencia e intercambio de conocimientos entre individuos, sin modificar
+  directamente las memorias ajenas.
+- Posible integración futura en OpenCnidarios-DeFi.
+- Respaldo y recuperación de las memorias individuales.
 
 ## Criterios de desarrollo
 

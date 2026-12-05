@@ -18,6 +18,18 @@ if HISTORY.exists():
     if records:
         last = json.loads(records[-1])["respuesta"]
 
+revisiones = Path("data/revisiones.jsonl")
+conocimientos = []
+if revisiones.exists():
+    for linea in revisiones.read_text(encoding="utf-8").splitlines():
+        if linea.strip():
+            registro = json.loads(linea)
+            conocimientos.append(registro["resultado"])
+
+if "--check" in sys.argv:
+    print("Revisiones disponibles:", len(conocimientos))
+    raise SystemExit(0)
+
 client = OpenAI(
     base_url="https://api.tokenfactory.nebius.com/v1/",
     api_key=os.environ["NEBIUS_API_KEY"],
@@ -36,6 +48,8 @@ task = (
     "Sos un inversor experimental autodidacta.\n"
     "Tu análisis anterior:\n"
     + (last or "No hay análisis anterior.")
+    + "\n\nEstudios anteriores (incluyen hipótesis y limitaciones):\n"
+    + json.dumps(conocimientos, ensure_ascii=False)
     + "\n\nMercados actuales:\n"
     + json.dumps(mercados, ensure_ascii=False)
     + "\n\nDatos históricos:\n"
