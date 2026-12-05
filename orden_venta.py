@@ -2,6 +2,7 @@ import json, sys, time
 from pathlib import Path
 from getpass import getpass
 from eth_account import Account
+from eth_utils import to_checksum_address
 from venta import autorizar, vender, llamada, ROUTER_V3, WETH
 from transmitir import rpc
 
@@ -10,13 +11,17 @@ QUOTER = "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a"
 CANTIDAD = 1341660
 
 def datos(o):
-    if o["cantidad"] != CANTIDAD:
-        raise ValueError("Importe no autorizado para esta prueba")
+    token = to_checksum_address(o["token"])
+    cantidad, fee = o["cantidad"], o["fee"]
+    if token.lower() in ("0x"+"0"*40,WETH.lower()):
+        raise ValueError("Token incorrecto")
+    if not 0 < cantidad < 2**256 or not 0 < fee < 1000000:
+        raise ValueError("Parametros incorrectos")
     if o["accion"] == "autorizar":
-        return USDC, autorizar(CANTIDAD)
+        return token, autorizar(cantidad)
     if o["accion"] == "vender" and o["minimo"] > 0:
-        return ROUTER_V3, vender(o["wallet"], USDC, 100,
-            CANTIDAD, o["minimo"], o["plazo"])
+        return ROUTER_V3, vender(o["wallet"],token,fee,
+            cantidad,o["minimo"],o["plazo"])
     raise ValueError("Accion incorrecta")
 
 def validar(o, direccion):
@@ -39,27 +44,28 @@ def call(a, to, data):
     return rpc("eth_call", [
         {"from":a,"to":to,"data":"0x"+data.hex()}, "latest"])
 
-def preparar(accion):
+def preparar(accion, token, cantidad, fee):
+    token = to_checksum_address(token)
     a = json.load(open("/cartera.json"))["direccion"]
     if int(rpc("eth_chainId",[]),16) != 8453:
         raise ValueError("Red incorrecta")
-    saldo = int(call(a,USDC,llamada("balanceOf(address)",
+    saldo = int(call(a,token,llamada("balanceOf(address)",
         ["address"],[a])),16)
-    permiso = int(call(a,USDC,llamada("allowance(address,address)",
+    permiso = int(call(a,token,llamada("allowance(address,address)",
         ["address","address"],[a,ROUTER_V3])),16)
-    if saldo < CANTIDAD:
+    if saldo < cantidad:
         raise ValueError("Saldo insuficiente")
     if accion == "autorizar" and permiso != 0:
         raise ValueError("Ya existe autorizacion")
     minimo = 0
     if accion == "vender":
-        if permiso != CANTIDAD:
+        if permiso != cantidad:
             raise ValueError("Autorizacion incorrecta")
-        ruta = bytes.fromhex(USDC[2:])+int(100).to_bytes(3,"big")+bytes.fromhex(WETH[2:])
+        ruta = bytes.fromhex(token[2:])+fee.to_bytes(3,"big")+bytes.fromhex(WETH[2:])
         q = call(a,QUOTER,llamada("quoteExactInput(bytes,uint256)",
-            ["bytes","uint256"],[ruta,CANTIDAD]))
+            ["bytes","uint256"],[ruta,cantidad]))
         minimo = int(q[2:66],16)*995//1000
-    o = {"accion":accion,"wallet":a,"cantidad":CANTIDAD,
+    o = {"accion":accion,"wallet":a,"cantidad":cantidad,"token":token,"fee":fee,
          "minimo":minimo,"plazo":int(time.time())+300}
     destino, calldata = datos(o)
     tx = {"from":a,"to":destino,"value":"0x0",
@@ -97,11 +103,11 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--check"]:
         from venta import comprobar
         comprobar()
-        assert datos({"accion":"autorizar","cantidad":CANTIDAD})[0] == USDC
+        assert datos({"accion":"autorizar","cantidad":CANTIDAD,"token":USDC,"fee":100})[0] == USDC
         print("OK: preparador de autorizacion y venta")
     elif sys.argv[1:] == ["--firmar"]:
         firmar()
-    elif sys.argv[1:] in (["autorizar"],["vender"]):
-        preparar(sys.argv[1])
+    elif len(sys.argv)==5 and sys.argv[1] in ("autorizar","vender"):
+        preparar(sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]))
     else:
         raise SystemExit("Modo incorrecto")

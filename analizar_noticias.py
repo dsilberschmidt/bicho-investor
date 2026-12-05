@@ -14,7 +14,7 @@ def leer(p):
 
 
 def main():
-    dia = datetime.now(timezone.utc).date().isoformat()
+    dia = os.environ.get("BICHO_PERIODO", datetime.now(timezone.utc).date().isoformat())
     informes = leer(DESTINO)
     noticias = [r for r in leer(Path("data/noticias.jsonl"))
                 if r["dia"] == dia]

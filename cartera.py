@@ -35,6 +35,8 @@ def main():
         print("OK: Base, configuracion y financiacion; sin red")
         return
     resultado = valorar(c, f)
+    from posiciones import completar
+    resultado = completar(resultado, f)
     ref = json.loads((DATA / "referencias.json").read_text())
     k = consultar("https://api.kraken.com/0/public/Ticker?pair=XBTEUR")
     if k["error"]:

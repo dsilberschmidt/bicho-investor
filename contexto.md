@@ -1,6 +1,41 @@
 # Bicho Investor — Contexto de continuidad
 
-Actualizado: 2026-12-05.
+Actualizado: 2026-12-06.
+
+## Estado actual — 6 de diciembre de 2026
+
+- Capital real inicial: 6,733425159 EUR.
+- Cerebro Kimi mediante Nebius.
+- Informacion internacional mediante Tavily y RSS.
+- Contraste de noticias y continuidad temporal de opiniones.
+- Memoria persistente y tesis de inversion revisables.
+- Compraventa real ETH/ERC-20 mediante Uniswap en Base.
+- Circuito ETH-USDC-ETH probado con fondos reales.
+- Firmante aislado, sin acceso a Internet.
+- Ejecucion autonoma sin aprobacion humana por operacion.
+- Valoracion multiactivo y referencias BTC, ETH y 50/50.
+- Registro automatico de transacciones y comisiones.
+- Contabilidad fiscal provisional mediante FIFO.
+- Aprendizaje autonomo integrado en el ciclo vital.
+- Calendario: inicio inmediato, tres intervalos de dos horas,
+  once de seis horas y posteriormente uno diario.
+- Primer ciclo autonomo completo, sin errores.
+- Primera decision autonoma del ciclo: mantener ETH.
+- Web publica: https://dsilberschmidt.github.io/bicho-investor-live/
+
+### Validaciones pendientes
+
+- Primera compraventa decidida autonomamente, cuando corresponda.
+- Valoracion real con posiciones ERC-20.
+- Primera sesion automatica completa de estudio profundo.
+- Completar costes fiscales de adquisicion y tratamiento de comisiones.
+- Actualizacion automatica de la web.
+
+Las operaciones se limitan provisionalmente a pools V3 directos.
+El cotizador admite tambien V2 y V4.
+No se fuerza ninguna compraventa para demostrar funcionalidad.
+
+Las secciones siguientes documentan etapas historicas del desarrollo.
 
 ## Filosofía
 
@@ -149,22 +184,21 @@ Primera etapa educativa funcional; siguiente etapa: información del mundo.
   valorar cartera multiactivo y calcular fiscalidad.
 - Ejecucion autonoma todavia no habilitada.
 
-## Roadmap domingo 6 de diciembre
+## Roadmap para la entrega
 
-Entrega del hackaton: 18:00 hora de Barcelona.
+1. Grabar el video.
+2. Consolidar la presentacion en ETHGlobal.
+3. Revisar las decisiones y el aprendizaje nocturno.
+4. Mejorar la web publica y automatizar su actualizacion.
+5. Entregar antes de las 18:00 de Barcelona del 6 de diciembre.
 
-1. Completar transmision, confirmacion y registro de operaciones.
-2. Implementar ventas ERC-20 y valoracion multiactivo.
-3. Conectar decisiones del cerebro con ejecucion supervisada.
-4. Implementar cartera virtual de 10000 EUR.
-5. Automatizar los ciclos.
-6. Pagina publica de resultados.
-7. Video y entrega.
+## Despues del hackaton
 
-Priorizar funcionalidad sobre estetica.
-Despliegue en la nube opcional.
-No forzar operaciones contrarias a las decisiones del bicho.
-No sacrificar seguridad por cumplir el plazo.
+- Cartera virtual independiente de 10000 EUR.
+- Migracion a Google Cloud.
+- Ampliacion de mercados y rutas de compraventa.
+- Evaluacion independiente del aprendizaje y coherencia.
+- Perfeccionamiento de la contabilidad fiscal.
 
 ## Método de trabajo obligatorio
 

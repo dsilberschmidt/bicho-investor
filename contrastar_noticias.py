@@ -1,3 +1,4 @@
+import os
 
 import json
 import sys
@@ -14,7 +15,7 @@ def leer(p):
 
 
 def main():
-    dia = datetime.now(timezone.utc).date().isoformat()
+    dia = os.environ.get("BICHO_PERIODO", datetime.now(timezone.utc).date().isoformat())
     selecciones = [
         r for r in leer(Path("data/verificaciones_pendientes.jsonl"))
         if r["dia"] == dia

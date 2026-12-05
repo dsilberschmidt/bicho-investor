@@ -1,3 +1,4 @@
+import os
 import json
 import sys
 from pathlib import Path
@@ -14,7 +15,7 @@ CONSULTAS = {
 
 
 def main():
-    dia = datetime.now(timezone.utc).date().isoformat()
+    dia = os.environ.get("BICHO_PERIODO", datetime.now(timezone.utc).date().isoformat())
     previas = [json.loads(x) for x in DESTINO.read_text().splitlines()
                if x.strip()] if DESTINO.exists() else []
     hechas = {r["categoria"] for r in previas if r["dia"] == dia}

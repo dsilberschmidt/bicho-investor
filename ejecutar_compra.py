@@ -66,15 +66,15 @@ def confirmar(h):
     if exito and n < o["minimo_unidades"]:
         print("ATENCION: revisar importe recibido")
 
-def enviar():
+def enviar(automatico=False):
     o = json.loads(Path("/orden.json").read_text())
     raw = bytes.fromhex(Path("/firmada.hex").read_text().strip().removeprefix("0x"))
     direccion = verificar(o,raw)
     c = json.loads((DATA/"cartera.json").read_text())
     t = o["tx"]
     token = o["resumen"]["token_out"].lower()
-    if direccion.lower() != c["direccion"].lower() or token != USDC:
-        raise ValueError("Wallet o activo no autorizado para esta prueba")
+    if direccion.lower() != c["direccion"].lower():
+        raise ValueError("Wallet incorrecta")
     if int(rpc("eth_chainId",[]),16) != 8453:
         raise ValueError("Red incorrecta")
     if any(int(rpc("eth_getTransactionCount",[direccion,b]),16) != t["nonce"]
@@ -96,7 +96,7 @@ def enviar():
     if precios["error"]:
         raise ValueError(precios["error"])
     registro = {"hash":h,"estado":"preparada","fecha_utc":ahora(),
-        "motivo":"prueba_tecnica","wallet":direccion,
+        "motivo":("decision_autonoma" if automatico else "prueba_tecnica"),"wallet":direccion,
         "token":token,"eth_enviado_wei":str(int(t["value"],16)),
         "minimo_unidades":o["minimo_unidades"],
         "saldo_previo_wei":str(saldo),
@@ -104,7 +104,7 @@ def enviar():
         "cotizaciones_eur":precios["result"],"orden":o}
     print(json.dumps({**o["resumen"],
         "hash":h,"coste_estimado_wei":str(coste)},indent=2))
-    if input("Escribi ENVIAR para transmitir: ") != "ENVIAR":
+    if not automatico and input("Escribi ENVIAR para transmitir: ") != "ENVIAR":
         raise SystemExit("Cancelado")
     verificar(o,raw)
     guardar(registro)
@@ -128,6 +128,8 @@ if __name__ == "__main__":
         print("OK: transmisor y registro, sin red")
     elif sys.argv[1:] == ["--enviar"]:
         enviar()
+    elif sys.argv[1:]==["--automatico"]:
+        enviar(automatico=True)
     elif len(sys.argv)==3 and sys.argv[1]=="--recibo":
         confirmar(sys.argv[2])
     else:

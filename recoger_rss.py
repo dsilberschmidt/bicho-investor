@@ -1,3 +1,4 @@
+import os
 
 import json
 import sys
@@ -51,7 +52,7 @@ def extraer(xml, ahora):
 
 def main():
     ahora = datetime.now(timezone.utc)
-    dia = ahora.date().isoformat()
+    dia = os.environ.get("BICHO_PERIODO", ahora.date().isoformat())
     previas = [json.loads(x) for x in DESTINO.read_text().splitlines()
                if x.strip()] if DESTINO.exists() else []
     hechas = {r["categoria"] for r in previas if r["dia"] == dia}

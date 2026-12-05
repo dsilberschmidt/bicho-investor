@@ -40,7 +40,8 @@ def confirmar(h):
         print("Recibo ya registrado")
         return
     exito = int(r["status"],16)==1
-    salida = -recibido(r,USDC,o["wallet"])
+    token = o.get("token",USDC)
+    salida = -recibido(r,token,o["wallet"])
     entrada = 0
     evento = "0x"+keccak(text="Withdrawal(address,uint256)").hex()
     origen = "0x"+ROUTER_V3[2:].lower().zfill(64)
@@ -51,7 +52,7 @@ def confirmar(h):
     resultado = {"hash":h,"fecha_utc":ahora(),
         "accion":o["accion"],
         "estado":"incluida" if exito else "revertida",
-        "usdc_enviado_unidades":str(salida),
+        "token":token,"token_enviado_unidades":str(salida),
         "eth_desenvuelto_wei":str(entrada),
         "gas_l2_wei":str(int(r["gasUsed"],16)*int(r["effectiveGasPrice"],16)),
         "gas_l1_wei":str(int(r["l1Fee"],16)) if "l1Fee" in r else None,
@@ -60,7 +61,7 @@ def confirmar(h):
     print(json.dumps({k:v for k,v in resultado.items()
         if k!="recibo"},indent=2))
 
-def enviar():
+def enviar(automatico=False):
     o = json.load(open("/orden.json"))
     raw = bytes.fromhex(Path("/firmada.hex").read_text().strip().removeprefix("0x"))
     a = verificar(o,raw)
@@ -89,15 +90,15 @@ def enviar():
     precios = consultar("https://api.kraken.com/0/public/Ticker?pair=ETHEUR,USDCEUR")
     if precios["error"]:
         raise ValueError(precios["error"])
-    print(json.dumps({"accion":o["accion"],"usdc_unidades":CANTIDAD,
+    print(json.dumps({"accion":o["accion"],"token":o["token"],"cantidad_unidades":o["cantidad"],
         "minimo_eth_wei":o["minimo"],"coste_estimado_wei":coste,
         "hash":h},indent=2))
-    if input("Escribi ENVIAR: ")!="ENVIAR":
+    if not automatico and input("Escribi ENVIAR: ")!="ENVIAR":
         raise SystemExit("Cancelado")
     verificar(o,raw)
     guardar({"hash":h,"estado":"preparada","fecha_utc":ahora(),
-        "motivo":"prueba_tecnica","accion":o["accion"],
-        "wallet":a,"orden":o,"saldo_previo_wei":str(saldo),
+        "motivo":("decision_autonoma" if automatico else "prueba_tecnica"),"accion":o["accion"],
+        "wallet":a,"token":o["token"],"orden":o,"saldo_previo_wei":str(saldo),
         "cotizaciones_eur":precios["result"]})
     print("Hash registrado:",h,flush=True)
     if rpc("eth_sendRawTransaction",["0x"+raw.hex()]).lower()!=h:
@@ -112,7 +113,7 @@ def enviar():
 def comprobar():
     c = Account.create()
     o = {"accion":"autorizar","wallet":c.address,
-        "cantidad":CANTIDAD,"minimo":0,"plazo":int(time.time())+200}
+        "cantidad":CANTIDAD,"token":USDC,"fee":100,"minimo":0,"plazo":int(time.time())+200}
     destino,d = datos(o)
     o["tx"] = {"chainId":8453,"type":2,"to":destino,
         "value":0,"data":"0x"+d.hex(),"gas":80000,"nonce":0,
@@ -126,6 +127,8 @@ if __name__=="__main__":
         comprobar()
     elif sys.argv[1:]==["--enviar"]:
         enviar()
+    elif sys.argv[1:]==["--automatico"]:
+        enviar(automatico=True)
     elif len(sys.argv)==3 and sys.argv[1]=="--recibo":
         confirmar(sys.argv[2])
     else:

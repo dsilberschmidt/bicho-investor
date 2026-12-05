@@ -34,7 +34,7 @@ investigaciones = [
 
 investigadas = {
     r["pregunta"] for r in investigaciones
-    if r.get("estado") == "completa"
+    if r.get("estado") in ("completa","parcial")
 }
 
 elegibles = [
@@ -136,7 +136,7 @@ def registrar_evidencia(item):
         archivo.write(json.dumps(registro, ensure_ascii=False) + "\n")
     evidencias.append(item)
 
-for llamada in mensaje.tool_calls or []:
+for llamada in (mensaje.tool_calls or [])[:3]:
     nombre = llamada.function.name
     args = json.loads(llamada.function.arguments)
 
@@ -211,7 +211,7 @@ if not mensaje.tool_calls:
 if not evidencias:
     raise SystemExit("No se obtuvo evidencia")
 
-esperadas = len(mensaje.tool_calls or [])
+esperadas = min(3,len(mensaje.tool_calls or []))
 print(f"CONSULTAS REGISTRADAS: {len(evidencias)}/{esperadas}")
 if len(evidencias) != esperadas:
     raise RuntimeError("Faltan resultados de herramientas")

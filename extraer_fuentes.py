@@ -12,8 +12,10 @@ URLS = [
 DESTINO = Path("data/fuentes_extraidas.jsonl")
 
 def main():
-    print("Fuentes seleccionadas:", len(URLS))
-    for url in URLS:
+    urls = [x for x in sys.argv[1:] if x != "--check"] or URLS
+    assert 0 < len(urls) <= 2
+    print("Fuentes seleccionadas:", len(urls))
+    for url in urls:
         print("-", url)
 
     if "--check" in sys.argv:
@@ -22,7 +24,7 @@ def main():
     solicitud = Request(
         "https://api.tavily.com/extract",
         data=json.dumps({
-            "urls": URLS,
+            "urls": urls,
             "extract_depth": "basic"
         }).encode(),
         headers={

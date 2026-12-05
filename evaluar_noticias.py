@@ -15,7 +15,7 @@ def leer(p):
 
 
 def main():
-    dia = datetime.now(timezone.utc).date().isoformat()
+    dia = os.environ.get("BICHO_PERIODO", datetime.now(timezone.utc).date().isoformat())
     if any(r['dia'] == dia for r in leer(DESTINO)):
         print('Evaluacion diaria ya guardada')
         return
