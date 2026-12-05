@@ -5,4 +5,32 @@ Agente autónomo de inversión y aprendizaje.
 Objetivo: observar mercados, investigar, decidir, recordar y aprender.
 Cada bicho conserva su identidad, cerebro, memoria e historial.
 
-v0.0001: nacimiento y primera conexión con un modelo de IA.
+## Implementado
+
+- v0.0001: nacimiento, memoria persistente y conexión con Qwen mediante Nebius.
+- v0.0002: consulta de mercados y precios en euros mediante Kraken.
+- v0.0003: consulta de cierres diarios y comparación histórica.
+- v0.0004: registro de preguntas que el bicho quiere investigar.
+- v0.0005: investigación con herramientas, datos históricos de Kraken,
+  búsqueda web independiente mediante Tavily y conclusiones persistentes.
+- v0.0006: dos exámenes diagnósticos de inversiones: 12/12 en fundamentos y revisión humana de tres casos abiertos.
+  Resultados: [Evaluación v0.0006](docs/examenes-v0.0006.md).
+
+Todavía no realiza operaciones financieras.
+
+Comparación de modelos: [evaluación](docs/comparacion-modelos.md).
+
+## Future
+
+- Aprendizaje autónomo: estudiar, revisar errores y medir progresos.
+- Información: integrar noticias, web y fuentes primarias en sus investigaciones.
+- Carteras: comparar inversiones y oportunidades de medio y largo plazo,
+  considerando riesgos, costes e impuestos.
+- Operaciones: capital inicial pequeño, controles de seguridad y supervisión.
+- Autonomía: funcionamiento periódico y evaluación de resultados.
+- Posible evolución: varios bichos independientes con memorias propias.
+
+## Criterios de desarrollo
+
+Versiones pequeñas, pruebas verificables y memoria persistente.
+Las ideas exploradas no modifican el roadmap hasta que se acuerdan.
