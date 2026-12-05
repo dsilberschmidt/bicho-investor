@@ -134,6 +134,21 @@ Primera etapa educativa funcional; siguiente etapa: información del mundo.
 - Ventas ERC-20 pendientes.
 - Ninguna compraventa real ejecutada.
 
+## Compraventa real verificada
+
+- Compra ETH a USDC exitosa en Base.
+- Autorizacion exacta de USDC exitosa.
+- Venta USDC a ETH exitosa.
+- Tres transacciones registradas automaticamente.
+- Saldo final: 0.005395919087717851 ETH.
+- USDC y autorizacion restante: cero.
+- Perdida neta de la prueba: 0.0139% en ETH.
+- Operaciones tecnicas autorizadas por el usuario,
+  no decisiones autonomas del bicho.
+- Pendiente generalizar ejecucion a otros tokens,
+  valorar cartera multiactivo y calcular fiscalidad.
+- Ejecucion autonoma todavia no habilitada.
+
 ## Roadmap domingo 6 de diciembre
 
 Entrega del hackaton: 18:00 hora de Barcelona.
