@@ -215,3 +215,11 @@ Primera etapa educativa funcional; siguiente etapa: información del mundo.
 - No restaurar, fusionar, borrar ni reconstruir trabajo sin autorización.
 - Actualizar contexto.md antes de cada commit relevante.
 - Priorizar un agente funcional frente a arquitecturas prematuras.
+
+## 6 de diciembre — Primera noche
+
+- Cuatro ciclos ejecutados, tres decisiones financieras.
+- Publicacion automatica cada dos minutos mediante systemd.
+- Descarte individual de verificaciones invalidas.
+- Uso obligatorio de herramientas durante la investigacion educativa.
+- Validacion funcional pendiente en el proximo ciclo.

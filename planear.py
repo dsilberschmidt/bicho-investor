@@ -112,7 +112,7 @@ respuesta = client.chat.completions.create(
         },
     ],
     tools=herramientas,
-    tool_choice="auto",
+    tool_choice="required",
     max_tokens=1800,
 )
 

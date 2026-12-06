@@ -84,15 +84,21 @@ def main():
     if not isinstance(seleccion, list) or len(seleccion) > 3:
         raise ValueError("Seleccion invalida")
 
+    validas = []
     for r in seleccion:
         if not isinstance(r, dict) or not all(
             isinstance(r.get(k), str) and r[k].strip()
             for k in ("afirmacion", "motivo", "consulta", "url_original")
         ):
-            raise ValueError("Campos invalidos")
+            print("Verificacion descartada: campos invalidos")
+            continue
 
         if r["url_original"] not in fuentes or len(r["consulta"]) > 400:
-            raise ValueError("Fuente o consulta invalida")
+            print("Verificacion descartada: fuente o consulta invalida")
+            continue
+        validas.append(r)
+
+    seleccion = validas
 
     with DESTINO.open("a", encoding="utf-8") as f:
         f.write(json.dumps({
